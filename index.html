@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shelf – Product Filter</title>
+<meta name="description" content="Filter products by category and price. Fast, works offline, installs like an app.">
+<meta name="theme-color" content="#12263a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef2f1" media="(prefers-color-scheme: light)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#grid">Skip to products</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="Shelf home"><img src="icons/icon.svg" alt="" width="28" height="28"><span>Shelf</span></a>
+  <button id="theme" class="btn ghost" type="button" aria-label="Switch colour theme">Theme</button>
+</header>
+<main>
+  <section class="hero">
+    <h1>Find it by what it is and what it costs.</h1>
+    <p>Pick a category, set your budget, and the shelf rearranges itself.</p>
+  </section>
+  <div class="layout">
+    <form class="panel" id="filters" role="search" aria-label="Product filters" onsubmit="return false">
+      <label class="field">Search
+        <input id="q" type="search" placeholder="e.g. headphones" autocomplete="off" enterkeyhint="search">
+      </label>
+      <fieldset class="field">
+        <legend>Category</legend>
+        <div id="cats" class="chips"></div>
+      </fieldset>
+      <fieldset class="field">
+        <legend>Price range</legend>
+        <output id="range" class="range-out" for="min max"></output>
+        <div class="dual">
+          <input id="min" type="range" aria-label="Minimum price" min="0" step="500">
+          <input id="max" type="range" aria-label="Maximum price" min="0" step="500">
+        </div>
+      </fieldset>
+      <label class="field">Sort by
+        <select id="sort">
+          <option value="featured">Featured</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </label>
+      <button id="reset" class="btn" type="button">Clear filters</button>
+    </form>
+    <section aria-labelledby="count">
+      <h2 id="count" class="count" role="status" aria-live="polite"></h2>
+      <ul id="grid" class="grid"></ul>
+      <div id="empty" class="empty" hidden>
+        <p><strong>No products match.</strong> Widen the price range or clear the filters.</p>
+        <button class="btn" type="button" id="reset2">Clear filters</button>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="foot"><p>Sample products for demonstration. Replace them in <code>js/products.js</code>.</p></footer>
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
